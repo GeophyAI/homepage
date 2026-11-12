@@ -1,0 +1,148 @@
+# Source for the Chinese CV (assets/pdf/Shaowen_Wang_CV_zh.pdf); same layout as ../Shaowen_Wang_CV.yaml.
+# Render (from repo root; output paths are relative to this file's directory):
+#   uvx --python 3.12 --from 'rendercv[full]' rendercv render _cv/zh/Shaowen_Wang_CV_zh.yaml \
+#     --output-folder ../build --pdf-path ../../assets/pdf/Shaowen_Wang_CV_zh.pdf -nomd -nohtml -nopng
+# classic/Preamble.j2.typ next to this file adds the CJK font (Noto Sans CJK SC, a system font), which is
+# why this CV lives in its own folder. Chinese-language papers keep their published Chinese titles and
+# author names; English papers stay in English.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+cv:
+  name: 王绍文
+  headline: 阿卜杜拉国王科技大学（KAUST）计算地球物理博士后
+  email: shaowen.wang@kaust.edu.sa
+  website: https://geophyai.com/
+  social_networks:
+    - network: Google Scholar
+      username: avZKwOsAAAAJ
+    - network: GitHub
+      username: GeophyAI
+    - network: LinkedIn
+      username: shaowinw
+  sections:
+    研究方向:
+      - 可微分波动方程求解器与隐式神经表示（INR）在全波形反演（FWI）和地震成像中的应用；地震数据处理中的深度学习；GPU 与高性能计算。
+
+    工作经历:
+      - company: 阿卜杜拉国王科技大学（KAUST）
+        position: 物理科学与工程学部博士后
+        start_date: 2024
+        end_date: present
+        location: Thuwal, Saudi Arabia
+        highlights:
+          - 研究可微分波动方程求解器与隐式神经表示，用于全波形反演和地震成像
+          - 开发 [SWEEP](https://sweepx.deepwave.group/)（可微分波动模拟框架）和 [IFWI](https://github.com/DeepWave-KAUST/ifwi-pub)（隐式全波形反演）；大规模反演的 GPU 与高性能计算
+
+    教育经历:
+      - institution: 中国海洋大学
+        area: 海洋地球物理学
+        degree: 博士
+        start_date: 2020
+        end_date: 2024
+      - institution: 中国海洋大学
+        area: 地球探测与信息技术
+        degree: 硕士
+        start_date: 2018
+        end_date: 2020
+      - institution: 山东科技大学
+        area: 勘查技术与工程
+        degree: 学士
+        start_date: 2014
+        end_date: 2018
+
+    期刊论文:
+      - "L. Wang, O. M. Saad, **Shaowen Wang**, F. Min, T. Alkhalifah (2026). **[Seismic Data Interpolation using Implicit Neural Representations with Fourier-Hash Features](https://doi.org/10.1016/j.aiig.2026.100287)**. *Artificial Intelligence in Geosciences*."
+      - "L. Wang, **Shaowen Wang**, F. Min, T. Alkhalifah (2026). **[G²IFWI: Gradient-Coupled Diffusion Priors for Regularizing Implicit Full Waveform Inversion](https://doi.org/10.1029/2026JH001488)**. *Journal of Geophysical Research: Machine Learning and Computation*."
+      - "**Shaowen Wang**, T. Alkhalifah (2026). **[Implicit Full Waveform Inversion Imaging](https://doi.org/10.1093/gji/ggag277)**. *Geophysical Journal International*."
+      - "**Shaowen Wang**, J. Tan, P. Song, B. He, Q. Wang, G. Du (2024). **[Deep Learning for Noise Attenuation from the Ocean Bottom Node 4C Data](https://doi.org/10.1111/1365-2478.13336)**. *Geophysical Prospecting*."
+      - "J. Tan, J. Wang, P. Song, **Shaowen Wang**, D. Xia, G. Du, Q. Wang (2024). **[Surface-related Multiple Prediction for Ocean-bottom Node Data Based on Demigration using Downgoing Wave Imaging Data](https://doi.org/10.1111/1365-2478.13359)**. *Geophysical Prospecting*."
+      - "**Shaowen Wang**, Y. Jiang, P. Song, J. Tan, Z. Liu, B. He (2023). **[Memory Optimization in RNN-based Full Waveform Inversion using Boundary Saving Wavefield Reconstruction](https://doi.org/10.1109/TGRS.2023.3317529)**. *IEEE Transactions on Geoscience and Remote Sensing*."
+      - "**Shaowen Wang**, P. Song, J. Tan, B. He, D. Xia, Q. Wang, G. Du (2023). **[Deep Learning-based Attenuation for Shear-wave Leakage from Ocean-bottom Node Data](https://doi.org/10.1190/geo2022-0252.1)**. *Geophysics*."
+      - "**Shaowen Wang**, P. Song, J. Tan, D. Xia, G. Du, Q. Wang (2023). **[Deblending of Seismic Data in the Wavelet Domain via a Convolutional Neural Network Based on Data Augmentation](https://doi.org/10.1111/1365-2478.13277)**. *Geophysical Prospecting*."
+      - "王倩倩, 宋鹏, 华清峰, 刘保华, 李官保, **王绍文**, 都国宁 (2023). **[基于优化参数Adam算法的全波形反演](https://doi.org/10.6038/cjg2022Q0879)**. *地球物理学报*."
+      - "**Shaowen Wang**, P. Song, J. Tan, B. He, Q. Wang, G. Du (2022). **[Attention-based Neural Network for Erratic Noise Attenuation from Seismic Data with a Shuffled Noise Training Data Generation Strategy](https://doi.org/10.1109/TGRS.2022.3197929)**. *IEEE Transactions on Geoscience and Remote Sensing*."
+      - "**王绍文**, 宋鹏, 谭军, 解闯, 赵波, 毛士博 (2022). **[基于QHAdam梯度优化算法的最小二乘逆时偏移](https://doi.org/10.6038/cjg2022P0364)**. *地球物理学报*."
+      - "解闯, 宋鹏, 邹志辉, 谭军, **王绍文**, 赵波 (2022). **[基于光流矢量行波分离的相关加权逆时偏移成像](https://doi.org/10.6038/cjg2022P0328)**. *地球物理学报*."
+      - "D. Xia, P. Song, X. Li, J. Tan, C. Xie, **Shaowen Wang**, K. Liu, B. Zhao, S. Mao (2022). **[Time Domain Full Waveform Inversion Based on Gradient Preconditioning with an Angle-dependent Weighting Factor](https://doi.org/10.1007/s11802-022-4956-8)**. *Journal of Ocean University of China*."
+      - "**王绍文**, 宋鹏, 谭军, 解闯, 毛士博, 王倩倩 (2021). **[弹性波数值模拟中的高斯型混合吸收边界条件及其GPU并行](https://doi.org/10.13810/j.cnki.issn.1000-7210.2021.03.007)**. *石油地球物理勘探*."
+      - "C. Xie, P. Song, X. Li, J. Tan, **Shaowen Wang**, B. Zhao (2021). **[Angle-weighted Reverse Time Migration with Wavefield Decomposition Based on the Optical Flow Vector](https://doi.org/10.3389/feart.2021.732123)**. *Frontiers in Earth Science*."
+      - "C. Xie, P. Song, X. Li, J. Tan, **Shaowen Wang**, B. Zhao (2021). **[Least-squares Reverse Time Migration using the Gradient Preconditioning Based on Transmitted Wave Energy](https://doi.org/10.3389/feart.2021.732425)**. *Frontiers in Earth Science*."
+      - "R. Zhang, P. Song, B. Liu, X. Zhang, J. Tan, Z. Zou, C. Xie, **Shaowen Wang** (2020). **[Low-frequency Swell Noise Suppression Based on U-Net](https://doi.org/10.1007/s11770-020-0825-7)**. *Applied Geophysics*."
+
+    会议论文:
+      - "**Shaowen Wang**, T. Alkhalifah (2026). **Self-supervised DAS Data Lossy Compression Based on Anisotropic Multi-resolution Hash Encoding**. *International Meeting for Applied Geoscience & Energy (IMAGE)*."
+      - "L. Wang, **Shaowen Wang**, F. Min, T. Alkhalifah (2026). **Learned Regularizations for Hash-encoding Implicit FWI using Well-constrained Diffusion Models**. *International Meeting for Applied Geoscience & Energy (IMAGE)*."
+      - "L. Wang, O. M. Saad, **Shaowen Wang**, F. Min, T. Alkhalifah (2026). **Seismic Data Interpolation using Neural Representations with Hybrid Fourier–Hash Encoding**. *International Meeting for Applied Geoscience & Energy (IMAGE)*."
+      - "**Shaowen Wang**, T. Alkhalifah (2026). **[Pretraining for Faster Implicit Full Waveform Inversion under Multiresolution Hash Encoding](https://www.earthdoc.org/content/papers/10.3997/2214-4609.202610129)**. *87th EAGE Annual Conference & Exhibition*."
+      - "**Shaowen Wang**, T. Alkhalifah (2026). **[Spectral Warm-up for Neural-Reparameterized Full Waveform Inversion](https://www.earthdoc.org/content/papers/10.3997/2214-4609.202610132)**. *87th EAGE Annual Conference & Exhibition*."
+      - "L. Wang, O. M. Saad, **Shaowen Wang**, F. Min, T. Alkhalifah (2026). **[A Hybrid Fourier-Hash Encoded Implicit Neural Representations for Seismic Data](https://www.earthdoc.org/content/papers/10.3997/2214-4609.202610369)**. *87th EAGE Annual Conference & Exhibition*."
+      - "L. Wang, **Shaowen Wang**, F. Min, T. Alkhalifah (2026). **[Learned Regularizations for Multiresolution Hash Encoding-based Implicit Full Waveform Inversion Using Diffusion Models](https://www.earthdoc.org/content/papers/10.3997/2214-4609.202610131)**. *87th EAGE Annual Conference & Exhibition*."
+      - "**Shaowen Wang**, T. Alkhalifah (2026). **[Waveform Inversion and Imaging using Implicit Neural Representations](https://doi.org/10.3997/2214-4609.202639076)**. *Sixth EAGE Digitalization Conference & Exhibition*."
+      - "**Shaowen Wang**, T. Alkhalifah (2025). **[Accelerating the Convergence of Implicit FWI and LSRTM with a Field Data Application](https://doi.org/10.1190/image2025-4302395.1)**. *International Meeting for Applied Geoscience & Energy (IMAGE)*."
+      - "**Shaowen Wang**, M. Ravasi, T. Alkhalifah (2025). **[Multiresolution Hash Encoding for High Resolution Implicit Full Waveform Inversion](https://doi.org/10.3997/2214-4609.202510109)**. *86th EAGE Annual Conference & Exhibition*."
+      - "**Shaowen Wang**, T. Alkhalifah (2025). **[Implicit Full Waveform Inversion with Energy-Weighted Gradient](https://doi.org/10.3997/2214-4609.202510069)**. *86th EAGE Annual Conference & Exhibition*."
+      - "**Shaowen Wang**, P. Song, J. Tan, D. Xia, B. Zhao, S. Mao (2024). **[Differentiable Traveltime Misfit for Wave-Equation Tomography](https://doi.org/10.3997/2214-4609.202410170)**. *85th EAGE Annual Conference & Exhibition*."
+
+    预印本:
+      - "L. Wang, **Shaowen Wang**, F. Min, T. Alkhalifah (2026). **[Coarse-to-fine Multi-resolution Hash Encoding for Implicit Full Waveform Inversion](https://arxiv.org/abs/2610.01081)**. *arXiv:2610.01081*."
+      - "**Shaowen Wang**, T. Alkhalifah (2026). **[SWEEP (Seismic Wave Equation Exploration Platform): A Unified Solver Framework for Differentiable Wave Physics](https://arxiv.org/abs/2604.14189)**. *arXiv:2604.14189*."
+      - "**Shaowen Wang**, T. Alkhalifah (2026). **[Target Noise: A Pre-training Based Neural Network Initialization for Efficient High Resolution Learning](https://arxiv.org/abs/2602.06585)**. *arXiv:2602.06585*."
+
+    专业技能:
+      - label: 编程
+        details: Python、PyTorch、CUDA、C/C++
+      - label: 地球物理
+        details: 全波形反演、RTM/LSRTM、波动方程正演、OBN 与海洋地震数据处理
+      - label: 计算
+        details: GPU 加速、多卡与分布式计算（HPC）
+
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 1.2cm
+    bottom_margin: 1.2cm
+    left_margin: 1.6cm
+    right_margin: 1.6cm
+  typography:
+    font_family: Source Sans 3  # classic/Preamble.j2.typ appends Noto Sans CJK SC for CJK text
+    alignment: left
+    line_spacing: 0.7em
+    font_size:
+      body: 10pt
+      name: 26pt
+      headline: 10pt
+      connections: 9.5pt
+      section_titles: 1.3em
+  header:
+    space_below_name: 0.45cm
+    space_below_headline: 0.4cm
+    space_below_connections: 0.45cm
+    connections:
+      space_between_connections: 0.35cm
+  section_titles:
+    space_above: 0.4cm
+    space_below: 0.3cm
+  sections:
+    space_between_regular_entries: 1em
+    space_between_text_based_entries: 0.65em
+    show_time_spans_in: []
+  entries:
+    date_and_location_width: 3.4cm
+    allow_page_break: true  # text-entry sections are one block; let it split across pages
+  templates:
+    footer: "NAME -- PAGE_NUMBER/TOTAL_PAGES"  # no italics: slanted digits next to upright CJK look off
+    top_note: "更新于 YEAR 年 MONTH 月"
+    single_date: YEAR
+    one_line_entry:
+      main_column: "**LABEL：**DETAILS"
+    experience_entry:
+      main_column: "**COMPANY**POSITION\nSUMMARY\nHIGHLIGHTS"  # the company ends in "（KAUST）"
+    education_entry:
+      main_column: "**INSTITUTION**，AREA\nSUMMARY\nHIGHLIGHTS"
+      date_and_location_column: DATE
+
+locale:
+  language: mandarin_chinese
+
+settings:
+  pdf_title: 王绍文 - 简历
