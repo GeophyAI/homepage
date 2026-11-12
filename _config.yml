@@ -453,7 +453,7 @@ enable_google_verification: false # enables google site verification
 enable_bing_verification: false # enables bing site verification
 enable_cookie_consent: false # enables GDPR-compliant cookie consent dialog (https://github.com/orestbida/cookieconsent)
 enable_masonry: true # enables automatic project cards arrangement
-enable_math: true # enables math typesetting (uses MathJax)
+enable_math: false # enables math typesetting (uses MathJax); off because no page has math
 enable_tooltips: false # enables automatic tooltip links generated for each section titles on pages and posts
 enable_darkmode: true # enables switching between light/dark modes
 enable_navbar_social: false # enables displaying social links in the navbar on the about page
@@ -469,6 +469,12 @@ enable_video_embedding: false # enables video embedding for bibtex entries. If f
 # Add the url, version and integrity hash of the libraries you use in your site.
 # The integrity hash is used to ensure that the library is not tampered with.
 # Integrity hashes not provided by the libraries were generated using https://www.srihash.org/
+#
+# The libraries every page loads are served from assets/third-party/ (laid out like
+# cdn.jsdelivr.net/npm/<package>@<version>/, plus a copy of the Google Fonts CSS and fonts)
+# because jsDelivr and Google Fonts are unreliable from mainland China; medium-zoom is
+# redirected in _plugins/third_party_medium_zoom.rb. When bumping one of these versions, put
+# the new upstream files in the matching directory (integrity hashes stay upstream's).
 third_party_libraries:
   download: false # if true, download the versions of the libraries specified below and use the downloaded files
   bootstrap-table:
@@ -483,13 +489,13 @@ third_party_libraries:
     integrity:
       css: "sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c="
     url:
-      css: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{{version}}/css/all.min.css"
+      css: "/assets/third-party/fontawesome-free@{{version}}/css/all.min.css"
     version: "7.2.0"
   academicons:
     integrity:
       css: "sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw="
     url:
-      css: "https://cdn.jsdelivr.net/npm/academicons@{{version}}/css/academicons.min.css"
+      css: "/assets/third-party/academicons@{{version}}/css/academicons.min.css"
     version: "1.9.5"
   chartjs:
     integrity:
@@ -523,7 +529,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "/assets/third-party/google-fonts/google-fonts.css"
   highlightjs:
     integrity:
       css:
@@ -538,7 +544,7 @@ third_party_libraries:
     integrity:
       js: "sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc="
     url:
-      js: "https://cdn.jsdelivr.net/npm/imagesloaded@{{version}}/imagesloaded.pkgd.min.js"
+      js: "/assets/third-party/imagesloaded@{{version}}/imagesloaded.pkgd.min.js"
     version: "5.0.0"
   jquery:
     integrity:
@@ -563,7 +569,7 @@ third_party_libraries:
     integrity:
       js: "sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI="
     url:
-      js: "https://cdn.jsdelivr.net/npm/masonry-layout@{{version}}/dist/masonry.pkgd.min.js"
+      js: "/assets/third-party/masonry-layout@{{version}}/dist/masonry.pkgd.min.js"
     version: "4.2.2"
   mdb:
     integrity:
@@ -630,13 +636,13 @@ third_party_libraries:
     integrity:
       css: "sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY="
     url:
-      css: "https://cdn.jsdelivr.net/npm/scholar-icons@{{version}}/css/scholar-icons.css"
+      css: "/assets/third-party/scholar-icons@{{version}}/css/scholar-icons.css"
     version: "1.0.3"
   vanilla-back-to-top:
     integrity:
       js: "sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg="
     url:
-      js: "https://cdn.jsdelivr.net/npm/vanilla-back-to-top@{{version}}/dist/vanilla-back-to-top.min.js"
+      js: "/assets/third-party/vanilla-back-to-top@{{version}}/dist/vanilla-back-to-top.min.js"
     version: "7.2.1"
   vanilla-cookieconsent:
     integrity:
