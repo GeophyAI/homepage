@@ -1,0 +1,95 @@
+# Skill radar on the home page (_includes/skill_radar.liquid).
+# One entry per vertex, clockwise from the top. score: self-assessed, 0-10.
+# works: representative papers or software shown when the skill is selected.
+- key: simulation
+  en: Wave simulation
+  zh: 波动方程正演
+  score: 9
+  note_en: Finite-difference and spectral-element solvers for acoustic, elastic and anisotropic wave equations in 2-D and 3-D.
+  note_zh: 声波、弹性波和各向异性波动方程的有限差分与谱元求解器，二维和三维。
+  works:
+    - title: "SWEEP: A Unified Solver Framework for Differentiable Wave Physics"
+      venue: arXiv 2026
+      url: https://arxiv.org/abs/2604.14189
+    - title: Gaussian-type Weighted Hybrid Absorbing Boundary for Elastic Wave Simulation
+      venue: OGP 2021
+      url: https://doi.org/10.13810/j.cnki.issn.1000-7210.2021.03.007
+
+- key: fwi
+  en: FWI & imaging
+  zh: 全波形反演与成像
+  score: 9
+  note_en: Full-waveform inversion, reverse time migration and least-squares imaging, from synthetic tests to field data.
+  note_zh: 全波形反演、逆时偏移和最小二乘成像，从合成数据到实际数据。
+  works:
+    - title: Implicit Full Waveform Inversion Imaging
+      venue: GJI 2026
+      url: https://doi.org/10.1093/gji/ggag277
+    - title: Memory Optimization in RNN-based FWI using Boundary Saving Wavefield Reconstruction
+      venue: IEEE TGRS 2023
+      url: https://doi.org/10.1109/TGRS.2023.3317529
+    - title: Differentiable Traveltime Misfit for Wave-Equation Tomography
+      venue: EAGE 2024
+      url: https://doi.org/10.3997/2214-4609.202410170
+
+- key: inr
+  en: Neural representations
+  zh: 隐式神经表示
+  score: 8
+  note_en: Implicit neural representations and hash encoding for reparameterizing velocity models and seismic data; diffusion priors.
+  note_zh: 用隐式神经表示和哈希编码来表示速度模型和地震数据，以及扩散模型先验。
+  works:
+    - title: "G²IFWI: Gradient-Coupled Diffusion Priors for Regularizing Implicit FWI"
+      venue: JGR-MLC 2026
+      url: https://doi.org/10.1029/2026JH001488
+    - title: Multiresolution Hash Encoding for High Resolution Implicit FWI
+      venue: EAGE 2025
+      url: https://doi.org/10.3997/2214-4609.202510109
+    - title: Seismic Data Interpolation using INRs with Fourier-Hash Features
+      venue: AIIG 2026
+      url: https://doi.org/10.1016/j.aiig.2026.100287
+
+- key: processing
+  en: Data processing
+  zh: 地震数据处理
+  score: 7
+  note_en: Deep learning for denoising, deblending and shear-wave leakage attenuation, mostly on ocean-bottom-node data.
+  note_zh: 用深度学习做去噪、混采分离和横波泄漏压制，主要针对海底节点数据。
+  works:
+    - title: Deep Learning-based Attenuation for Shear-wave Leakage from OBN Data
+      venue: Geophysics 2023
+      url: https://doi.org/10.1190/geo2022-0252.1
+    - title: Attention-based Neural Network for Erratic Noise Attenuation
+      venue: IEEE TGRS 2022
+      url: https://doi.org/10.1109/TGRS.2022.3197929
+    - title: Deblending of Seismic Data in the Wavelet Domain via a CNN
+      venue: Geophys. Prospect. 2023
+      url: https://doi.org/10.1111/1365-2478.13277
+
+- key: hpc
+  en: GPU & HPC
+  zh: GPU 与高性能计算
+  score: 8
+  note_en: CUDA kernels, multi-GPU job running and memory-efficient gradient computation for large 3-D problems.
+  note_zh: CUDA 内核、多 GPU 作业调度，以及大规模三维问题中省内存的梯度计算。
+  works:
+    - title: sweep-solver — PyTorch, JAX and CUDA backends
+      venue: software
+      url: https://sweepx.deepwave.group/
+    - title: Memory Optimization in RNN-based FWI using Boundary Saving Wavefield Reconstruction
+      venue: IEEE TGRS 2023
+      url: https://doi.org/10.1109/TGRS.2023.3317529
+
+- key: software
+  en: Open-source software
+  zh: 开源软件
+  score: 8
+  note_en: Author of SWEEP and the SWEEPX packages, with documentation, tutorials and reproducible paper code.
+  note_zh: SWEEP 和 SWEEPX 系列软件包的作者，包括文档、教程和可复现的论文代码。
+  works:
+    - title: SWEEP documentation (pip install sweepx)
+      venue: software
+      url: https://sweepx.deepwave.group/
+    - title: ifwi-pub — implicit FWI reference code
+      venue: GitHub
+      url: https://github.com/DeepWave-KAUST/ifwi-pub

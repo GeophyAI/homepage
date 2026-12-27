@@ -46,3 +46,5 @@ acceleration, and **high-performance computing (HPC)** for large-scale seismic p
 Feel free to reach out by [email](mailto:shaowen.wang@kaust.edu.sa), or find my code on
 [GitHub](https://github.com/GeophyAI) and my papers on
 [Google Scholar](https://scholar.google.com/citations?user=avZKwOsAAAAJ).
+
+{% include skill_radar.liquid %}

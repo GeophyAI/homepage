@@ -1,0 +1,198 @@
+{%- comment -%}
+  Skill radar: a hexagonal chart drawn as inline SVG from _data/skills.yml.
+  Hover, focus or click a skill to show its representative work. No libraries.
+  Language follows page.lang (zh-CN → Chinese labels).
+{%- endcomment -%}
+{%- assign radar_zh = false %}
+{%- if page.lang == 'zh-CN' %}{% assign radar_zh = true %}{% endif %}
+<h2 class="skill-radar-title">{% if radar_zh %}能力图谱{% else %}skills{% endif %}</h2>
+<div class="skill-radar" id="skill-radar" data-lang="{% if radar_zh %}zh{% else %}en{% endif %}">
+  <div class="skill-radar-chart" aria-hidden="true"></div>
+  <div class="skill-radar-panel" aria-live="polite">
+    <noscript>
+      <ul>
+        {%- for s in site.data.skills %}
+        <li>{% if radar_zh %}{{ s.zh }}{% else %}{{ s.en }}{% endif %}: {{ s.score }}/10</li>
+        {%- endfor %}
+      </ul>
+    </noscript>
+  </div>
+</div>
+<p class="skill-radar-caption">
+  {%- if radar_zh -%}
+    自评，满分 10。点任意一项看对应的代表工作。
+  {%- else -%}
+    Self-assessed, out of 10. Select a skill to see representative work.
+  {%- endif -%}
+</p>
+<style>
+  .skill-radar-title { clear: both; }
+  .skill-radar { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: 0.5rem 0 0; }
+  .skill-radar-chart { flex: 1 1 320px; max-width: 440px; margin: 0 auto; }
+  .skill-radar-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .skill-radar-panel { flex: 1 1 260px; min-width: 0; min-height: 11.5rem; }
+  .skill-radar-panel h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+  .skill-radar-panel .sr-score { color: var(--global-theme-color); font-weight: 600; margin-left: 0.4rem; font-variant-numeric: tabular-nums; }
+  .skill-radar-panel p { margin: 0 0 0.5rem; font-size: 0.92rem; }
+  .skill-radar-panel ul { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; }
+  .skill-radar-panel li { margin-bottom: 0.25rem; }
+  .skill-radar-panel .sr-venue { color: var(--global-text-color-light); white-space: nowrap; }
+  .skill-radar-caption { clear: both; color: var(--global-text-color-light); font-size: 0.8rem; margin: 0.25rem 0 1rem; }
+  .skill-radar .sr-grid { fill: none; stroke: var(--global-divider-color); stroke-width: 1; }
+  .skill-radar .sr-axis { stroke: var(--global-divider-color); stroke-width: 1; }
+  .skill-radar .sr-area { fill: var(--global-theme-color); fill-opacity: 0.16; stroke: var(--global-theme-color); stroke-width: 2; stroke-linejoin: round; }
+  .skill-radar .sr-dot { fill: var(--global-bg-color); stroke: var(--global-theme-color); stroke-width: 2; transition: r 0.15s; }
+  .skill-radar .sr-item { cursor: pointer; outline: none; }
+  .skill-radar .sr-item text { fill: var(--global-text-color); font-size: 13px; transition: fill 0.15s; }
+  .skill-radar .sr-item .sr-hit { fill: transparent; }
+  .skill-radar .sr-item.is-active text { fill: var(--global-theme-color); font-weight: 600; }
+  .skill-radar .sr-item.is-active .sr-dot { fill: var(--global-theme-color); }
+  .skill-radar .sr-item:focus-visible text { text-decoration: underline; }
+  .skill-radar .sr-tick { fill: var(--global-text-color-light); font-size: 9px; }
+</style>
+<script>
+  (function () {
+    var root = document.getElementById('skill-radar');
+    if (!root) return;
+    var skills = {{ site.data.skills | jsonify }};
+    var zh = root.getAttribute('data-lang') === 'zh';
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 440, H = 330, CX = 220, CY = 168, R = 100, MAX = 10, n = skills.length;
+    function el(name, attrs, parent) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function pt(i, r) {
+      var a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+      return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+    }
+    function ring(r) {
+      var p = [];
+      for (var i = 0; i < n; i++) p.push(pt(i, r).map(function (v) { return v.toFixed(1); }).join(','));
+      return p.join(' ');
+    }
+    // Break a long side label into two lines at the space nearest its middle.
+    function wrap(label) {
+      if (zh || label.length <= 12 || label.indexOf(' ') < 0) return [label];
+      var best = -1, mid = label.length / 2;
+      for (var i = 0; i < label.length; i++) {
+        if (label[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+      }
+      return [label.slice(0, best), label.slice(best + 1)];
+    }
+    var chart = root.querySelector('.skill-radar-chart');
+    var panel = root.querySelector('.skill-radar-panel');
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img' }, chart);
+    for (var g = 2; g <= MAX; g += 2) {
+      el('polygon', { class: 'sr-grid', points: ring((R * g) / MAX) }, svg);
+      var t = el('text', { class: 'sr-tick', x: CX + 3, y: CY - (R * g) / MAX + 10 }, svg);
+      t.textContent = g;
+    }
+    for (var i = 0; i < n; i++) {
+      var o = pt(i, R);
+      el('line', { class: 'sr-axis', x1: CX, y1: CY, x2: o[0], y2: o[1] }, svg);
+    }
+    var area = el('polygon', { class: 'sr-area', points: ring(0) }, svg);
+    var items = [];
+    skills.forEach(function (s, i) {
+      var item = el('g', { class: 'sr-item', tabindex: 0, role: 'button' }, svg);
+      var label = zh ? s.zh : s.en;
+      item.setAttribute('aria-label', label + ' ' + s.score + '/' + MAX);
+      var p = pt(i, R + 14);
+      var cos = Math.cos(-Math.PI / 2 + (2 * Math.PI * i) / n);
+      var anchor = Math.abs(cos) < 0.01 ? 'middle' : cos > 0 ? 'start' : 'end';
+      var lines = anchor === 'middle' ? [label] : wrap(label);
+      var y0 = p[1] + 4 - (lines.length - 1) * 8 + (anchor === 'middle' ? (p[1] < CY ? -4 : 8) : 0);
+      var text = el('text', { x: p[0], y: y0, 'text-anchor': anchor }, item);
+      lines.forEach(function (ln, k) {
+        var ts = el('tspan', { x: p[0], dy: k === 0 ? 0 : 16 }, text);
+        ts.textContent = ln;
+      });
+      var d = pt(i, 0);
+      var dot = el('circle', { class: 'sr-dot', cx: d[0], cy: d[1], r: 4 }, item);
+      var hit = pt(i, R * 0.75);
+      el('circle', { class: 'sr-hit', cx: hit[0], cy: hit[1], r: 34 }, item);
+      items.push({ node: item, dot: dot });
+      function pick() { select(i); }
+      item.addEventListener('mouseenter', pick);
+      item.addEventListener('focus', pick);
+      item.addEventListener('click', pick);
+      item.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); }
+      });
+    });
+    function draw(f) {
+      var pts = [];
+      skills.forEach(function (s, i) {
+        var q = pt(i, (R * s.score * f) / MAX);
+        pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
+        items[i].dot.setAttribute('cx', q[0]);
+        items[i].dot.setAttribute('cy', q[1]);
+      });
+      area.setAttribute('points', pts.join(' '));
+    }
+    function select(i) {
+      var s = skills[i];
+      items.forEach(function (it, k) {
+        it.node.classList.toggle('is-active', k === i);
+        it.dot.setAttribute('r', k === i ? 5.5 : 4);
+      });
+      panel.textContent = '';
+      var h = document.createElement('h3');
+      h.textContent = zh ? s.zh : s.en;
+      var sc = document.createElement('span');
+      sc.className = 'sr-score';
+      sc.textContent = s.score + ' / ' + MAX;
+      h.appendChild(sc);
+      panel.appendChild(h);
+      var note = document.createElement('p');
+      note.textContent = zh ? s.note_zh : s.note_en;
+      panel.appendChild(note);
+      var ul = document.createElement('ul');
+      (s.works || []).forEach(function (w) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = w.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = w.title;
+        li.appendChild(a);
+        if (w.venue) {
+          var v = document.createElement('span');
+          v.className = 'sr-venue';
+          v.textContent = ' · ' + w.venue;
+          li.appendChild(v);
+        }
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+    }
+    select(0);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var started = false;
+    function animate() {
+      if (started) return;
+      started = true;
+      if (reduce || !window.requestAnimationFrame) return draw(1);
+      var t0 = null, dur = 800;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var x = Math.min(1, (ts - t0) / dur);
+        draw(1 - Math.pow(1 - x, 3));
+        if (x < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      setTimeout(function () { draw(1); }, dur + 400); // safety net if frames are throttled
+    }
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { animate(); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(chart);
+    } else {
+      animate();
+    }
+  })();
+</script>

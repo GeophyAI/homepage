@@ -39,3 +39,5 @@ latest_posts:
 读博期间做得比较多的是**地震数据处理里的深度学习**，比如去噪、混采数据分离，还有海底节点（OBN）数据里多次波和横波泄漏的压制。另外我也一直在写 GPU 代码，做正演加速和大规模反演的**高性能计算**。
 
 有问题欢迎发[邮件](mailto:shaowen.wang@kaust.edu.sa)给我。代码在 [GitHub](https://github.com/GeophyAI) 上，论文可以看我的 [Google Scholar](https://scholar.google.com/citations?user=avZKwOsAAAAJ)。
+
+{% include skill_radar.liquid %}
