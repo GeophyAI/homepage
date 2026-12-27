@@ -93,3 +93,11 @@
     - title: ifwi-pub — implicit FWI reference code
       venue: GitHub
       url: https://github.com/DeepWave-KAUST/ifwi-pub
+
+- key: social
+  en: Social skills
+  zh: 社交能力
+  score: 0
+  note_en: Still under development. No release date yet.
+  note_zh: 还在开发中，暂无发布计划。
+  works: []

@@ -167,7 +167,7 @@
         }
         ul.appendChild(li);
       });
-      panel.appendChild(ul);
+      if (ul.children.length) panel.appendChild(ul);
     }
     select(0);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
