@@ -14,7 +14,176 @@
     initTheme();
   </script> </head> <body class="fixed-top-nav "> <header><style>
     .navbar-logo { height: 42px; width: auto; margin-right: 0.6rem; }
-  </style> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title d-flex align-items-center" href="/" aria-label="Home"> <img src="/assets/img/sweep-logo-nav.svg" class="navbar-logo" alt="SWEEP"> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">about <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">cv </a> </li> <li class="nav-item "> <a class="nav-link" href="/gallery/">gallery </a> </li> <li class="nav-item"> <a class="nav-link" href="/zh/" hreflang="zh-CN" lang="zh-CN" onclick="try{localStorage.setItem('site-lang','zh')}catch(e){}">中文</a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title"> <span class="font-weight-bold">Shaowen</span> Wang </h1> <p class="desc">Postdoctoral Fellow in Computational Geophysics · <a href="https://deepwave.kaust.edu.sa/pages/people/detail/shaowen-wang-%28%E7%8E%8B%E7%BB%8D%E6%96%87%29" rel="external nofollow noopener" target="_blank">KAUST</a></p> </header> <article> <div class="profile float-right"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/prof_pic-480.webp 480w,/assets/img/prof_pic-800.webp 800w,/assets/img/prof_pic-1400.webp 1400w," type="image/webp" sizes="(min-width: 930px) 270.0px, (min-width: 576px) 30vw, 95vw"> <img src="/assets/img/prof_pic.jpg?v=552eca2cd6bceba6393b7f807f5fd888" class="img-fluid z-depth-1 rounded" width="100%" height="auto" alt="prof_pic.jpg" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> <div class="more-info"> <p>King Abdullah University of Science and Technology</p> <p>Thuwal, Saudi Arabia</p> <p><a href="mailto:shaowen.wang@kaust.edu.sa">shaowen.wang@kaust.edu.sa</a></p> </div> </div> <div class="clearfix"> <p>I am a postdoctoral fellow at the <a href="https://deepwave.kaust.edu.sa/pages/people/detail/shaowen-wang-%28%E7%8E%8B%E7%BB%8D%E6%96%87%29" rel="external nofollow noopener" target="_blank">King Abdullah University of Science and Technology (KAUST)</a>, working on computational seismology and machine learning for the wave equation.</p> <p>My research develops <strong>differentiable wave-physics solvers</strong> and <strong><a href="https://github.com/DeepWave-KAUST/ifwi-pub" rel="external nofollow noopener" target="_blank">implicit neural representations (INRs)</a></strong> for full-waveform inversion (FWI) and seismic imaging. I am the author of <a href="https://sweepx.deepwave.group/" rel="external nofollow noopener" target="_blank">SWEEP</a>, a unified framework for differentiable wave simulation, and I work on multiresolution hash-encoded implicit FWI and neural reparameterization.</p> <p>I am also interested in <strong>deep learning for seismic data processing</strong> — denoising, deblending, and the attenuation of multiples and shear-wave leakage in ocean-bottom-node (OBN) data — as well as efficient forward modeling, absorbing boundaries, GPU acceleration, and <strong>high-performance computing (HPC)</strong> for large-scale seismic problems.</p> <p>Feel free to reach out by <a href="mailto:shaowen.wang@kaust.edu.sa">email</a>, or find my code on <a href="https://github.com/GeophyAI" rel="external nofollow noopener" target="_blank">GitHub</a> and my papers on <a href="https://scholar.google.com/citations?user=avZKwOsAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a>.</p> </div> <h2> news </h2> <div class="news"> <div class="table-responsive" style="max-height: 60vw"> <table class="table table-sm table-borderless"> <tr> <th scope="row" style="width: 20%">Oct 28, 2026</th> <td> Our paper <a href="https://doi.org/10.1016/j.aiig.2026.100287" rel="external nofollow noopener" target="_blank">Seismic data interpolation using implicit neural representations with Fourier-hash features</a>, led by Linrong Wang, is published open access in <em>Artificial Intelligence in Geosciences</em>: Fourier features carry the smooth, continuous structure early in training and multi-resolution hash features take over the local detail later, all learned self-supervised from the recorded traces. </td> </tr> <tr> <th scope="row" style="width: 20%">Oct 27, 2026</th> <td> Our paper <a href="https://doi.org/10.1029/2026JH001488" rel="external nofollow noopener" target="_blank">G²IFWI: Gradient-coupled diffusion priors for regularizing implicit full waveform inversion</a>, led by Linrong Wang, is published in <em>JGR: Machine Learning and Computation</em>: the score gradient of a diffusion-model prior is optimized jointly with the physics-based gradient of implicit FWI, and well logs can be added through guidance when they are available. </td> </tr> <tr> <th scope="row" style="width: 20%">Oct 01, 2026</th> <td> Preprint <a href="https://arxiv.org/abs/2610.01081" rel="external nofollow noopener" target="_blank">Coarse-to-fine multi-resolution hash encoding for implicit full waveform inversion</a> is on arXiv: hash-encoding levels are switched on from coarse to fine, so the long-wavelength background is resolved before high-wavenumber detail. </td> </tr> <tr> <th scope="row" style="width: 20%">Aug 19, 2026</th> <td> Gave three oral talks at IMAGE 2026 in Houston, all built on hash-encoded neural representations: seismic data interpolation, DAS data compression, and implicit FWI with diffusion-model regularization. </td> </tr> <tr> <th scope="row" style="width: 20%">Jul 11, 2026</th> <td> Our paper <a href="https://doi.org/10.1093/gji/ggag277" rel="external nofollow noopener" target="_blank">Implicit full waveform inversion imaging</a> is published in <em>Geophysical Journal International</em>. </td> </tr> </table> </div> </div> <h2> <a href="/publications/" style="color: inherit">selected publications</a> </h2> <div class="publications"> <ol class="bibliography"> <li> <div class="row" data-year="2026" data-cat="Journal Articles" data-venue="Geophysical Journal International" data-abbr="GJI"> <div id="wang2026ifwiimaging" class="col-sm-10"> <div class="title"><a href="https://doi.org/10.1093/gji/ggag277" target="_blank" rel="noopener noreferrer">Implicit Full Waveform Inversion Imaging</a></div> <div class="author"> <em>Shaowen Wang</em> and Tariq Alkhalifah </div> <div class="periodical"> <em>Geophysical Journal International</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1093/gji/ggag277" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">wang2026ifwiimaging</span><span class="p">,</span>
+  </style> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title d-flex align-items-center" href="/" aria-label="Home"> <img src="/assets/img/sweep-logo-nav.svg" class="navbar-logo" alt="SWEEP"> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">about <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">cv </a> </li> <li class="nav-item "> <a class="nav-link" href="/gallery/">gallery </a> </li> <li class="nav-item"> <a class="nav-link" href="/zh/" hreflang="zh-CN" lang="zh-CN" onclick="try{localStorage.setItem('site-lang','zh')}catch(e){}">中文</a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title"> <span class="font-weight-bold">Shaowen</span> Wang </h1> <p class="desc">Postdoctoral Fellow in Computational Geophysics · <a href="https://deepwave.kaust.edu.sa/pages/people/detail/shaowen-wang-%28%E7%8E%8B%E7%BB%8D%E6%96%87%29" rel="external nofollow noopener" target="_blank">KAUST</a></p> </header> <article> <div class="profile float-right"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/prof_pic-480.webp 480w,/assets/img/prof_pic-800.webp 800w,/assets/img/prof_pic-1400.webp 1400w," type="image/webp" sizes="(min-width: 930px) 270.0px, (min-width: 576px) 30vw, 95vw"> <img src="/assets/img/prof_pic.jpg?v=552eca2cd6bceba6393b7f807f5fd888" class="img-fluid z-depth-1 rounded" width="100%" height="auto" alt="prof_pic.jpg" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> <div class="more-info"> <p>King Abdullah University of Science and Technology</p> <p>Thuwal, Saudi Arabia</p> <p><a href="mailto:shaowen.wang@kaust.edu.sa">shaowen.wang@kaust.edu.sa</a></p> </div> </div> <div class="clearfix"> <p>I am a postdoctoral fellow at the <a href="https://deepwave.kaust.edu.sa/pages/people/detail/shaowen-wang-%28%E7%8E%8B%E7%BB%8D%E6%96%87%29" rel="external nofollow noopener" target="_blank">King Abdullah University of Science and Technology (KAUST)</a>, working on computational seismology and machine learning for the wave equation.</p> <p>My research develops <strong>differentiable wave-physics solvers</strong> and <strong><a href="https://github.com/DeepWave-KAUST/ifwi-pub" rel="external nofollow noopener" target="_blank">implicit neural representations (INRs)</a></strong> for full-waveform inversion (FWI) and seismic imaging. I am the author of <a href="https://sweepx.deepwave.group/" rel="external nofollow noopener" target="_blank">SWEEP</a>, a unified framework for differentiable wave simulation, and I work on multiresolution hash-encoded implicit FWI and neural reparameterization.</p> <p>I am also interested in <strong>deep learning for seismic data processing</strong> — denoising, deblending, and the attenuation of multiples and shear-wave leakage in ocean-bottom-node (OBN) data — as well as efficient forward modeling, absorbing boundaries, GPU acceleration, and <strong>high-performance computing (HPC)</strong> for large-scale seismic problems.</p> <p>Feel free to reach out by <a href="mailto:shaowen.wang@kaust.edu.sa">email</a>, or find my code on <a href="https://github.com/GeophyAI" rel="external nofollow noopener" target="_blank">GitHub</a> and my papers on <a href="https://scholar.google.com/citations?user=avZKwOsAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a>.</p> <h2 class="skill-radar-title">skills</h2> <div class="skill-radar" id="skill-radar" data-lang="en"> <div class="skill-radar-chart" aria-hidden="true"></div> <div class="skill-radar-panel" aria-live="polite"> <noscript> <ul> <li>Wave simulation: 9/10</li> <li>FWI &amp; imaging: 9/10</li> <li>Neural representations: 8/10</li> <li>Data processing: 7/10</li> <li>GPU &amp; HPC: 8/10</li> <li>Open-source software: 8/10</li> <li>Social skills: 0/10</li> </ul> </noscript> </div> </div> <p class="skill-radar-caption">Self-assessed, out of 10. Select a skill to see representative work.</p> <style>
+  .skill-radar-title { clear: both; }
+  .skill-radar { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: 0.5rem 0 0; }
+  .skill-radar-chart { flex: 1 1 320px; max-width: 440px; margin: 0 auto; }
+  .skill-radar-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .skill-radar-panel { flex: 1 1 260px; min-width: 0; min-height: 11.5rem; }
+  .skill-radar-panel h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+  .skill-radar-panel .sr-score { color: var(--global-theme-color); font-weight: 600; margin-left: 0.4rem; font-variant-numeric: tabular-nums; }
+  .skill-radar-panel p { margin: 0 0 0.5rem; font-size: 0.92rem; }
+  .skill-radar-panel ul { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; }
+  .skill-radar-panel li { margin-bottom: 0.25rem; }
+  .skill-radar-panel .sr-venue { color: var(--global-text-color-light); white-space: nowrap; }
+  .skill-radar-caption { clear: both; color: var(--global-text-color-light); font-size: 0.8rem; margin: 0.25rem 0 1rem; }
+  .skill-radar .sr-grid { fill: none; stroke: var(--global-divider-color); stroke-width: 1; }
+  .skill-radar .sr-axis { stroke: var(--global-divider-color); stroke-width: 1; }
+  .skill-radar .sr-area { fill: var(--global-theme-color); fill-opacity: 0.16; stroke: var(--global-theme-color); stroke-width: 2; stroke-linejoin: round; }
+  .skill-radar .sr-dot { fill: var(--global-bg-color); stroke: var(--global-theme-color); stroke-width: 2; transition: r 0.15s; }
+  .skill-radar .sr-item { cursor: pointer; outline: none; }
+  .skill-radar .sr-item text { fill: var(--global-text-color); font-size: 13px; transition: fill 0.15s; }
+  .skill-radar .sr-item .sr-hit { fill: transparent; }
+  .skill-radar .sr-item.is-active text { fill: var(--global-theme-color); font-weight: 600; }
+  .skill-radar .sr-item.is-active .sr-dot { fill: var(--global-theme-color); }
+  .skill-radar .sr-item:focus-visible text { text-decoration: underline; }
+  .skill-radar .sr-tick { fill: var(--global-text-color-light); font-size: 9px; }
+</style> <script>
+  (function () {
+    var root = document.getElementById('skill-radar');
+    if (!root) return;
+    var skills = [{"key":"simulation","en":"Wave simulation","zh":"波动方程正演","score":9,"note_en":"Finite-difference and spectral-element solvers for acoustic, elastic and anisotropic wave equations in 2-D and 3-D.","note_zh":"声波、弹性波和各向异性波动方程的有限差分与谱元求解器，二维和三维。","works":[{"title":"SWEEP: A Unified Solver Framework for Differentiable Wave Physics","venue":"arXiv 2026","url":"https://arxiv.org/abs/2604.14189"},{"title":"Gaussian-type Weighted Hybrid Absorbing Boundary for Elastic Wave Simulation","venue":"OGP 2021","url":"https://doi.org/10.13810/j.cnki.issn.1000-7210.2021.03.007"}]},{"key":"fwi","en":"FWI \u0026 imaging","zh":"全波形反演与成像","score":9,"note_en":"Full-waveform inversion, reverse time migration and least-squares imaging, from synthetic tests to field data.","note_zh":"全波形反演、逆时偏移和最小二乘成像，从合成数据到实际数据。","works":[{"title":"Implicit Full Waveform Inversion Imaging","venue":"GJI 2026","url":"https://doi.org/10.1093/gji/ggag277"},{"title":"Memory Optimization in RNN-based FWI using Boundary Saving Wavefield Reconstruction","venue":"IEEE TGRS 2023","url":"https://doi.org/10.1109/TGRS.2023.3317529"},{"title":"Differentiable Traveltime Misfit for Wave-Equation Tomography","venue":"EAGE 2024","url":"https://doi.org/10.3997/2214-4609.202410170"}]},{"key":"inr","en":"Neural representations","zh":"隐式神经表示","score":8,"note_en":"Implicit neural representations and hash encoding for reparameterizing velocity models and seismic data; diffusion priors.","note_zh":"用隐式神经表示和哈希编码来表示速度模型和地震数据，以及扩散模型先验。","works":[{"title":"G²IFWI: Gradient-Coupled Diffusion Priors for Regularizing Implicit FWI","venue":"JGR-MLC 2026","url":"https://doi.org/10.1029/2026JH001488"},{"title":"Multiresolution Hash Encoding for High Resolution Implicit FWI","venue":"EAGE 2025","url":"https://doi.org/10.3997/2214-4609.202510109"},{"title":"Seismic Data Interpolation using INRs with Fourier-Hash Features","venue":"AIIG 2026","url":"https://doi.org/10.1016/j.aiig.2026.100287"}]},{"key":"processing","en":"Data processing","zh":"地震数据处理","score":7,"note_en":"Deep learning for denoising, deblending and shear-wave leakage attenuation, mostly on ocean-bottom-node data.","note_zh":"用深度学习做去噪、混采分离和横波泄漏压制，主要针对海底节点数据。","works":[{"title":"Deep Learning-based Attenuation for Shear-wave Leakage from OBN Data","venue":"Geophysics 2023","url":"https://doi.org/10.1190/geo2022-0252.1"},{"title":"Attention-based Neural Network for Erratic Noise Attenuation","venue":"IEEE TGRS 2022","url":"https://doi.org/10.1109/TGRS.2022.3197929"},{"title":"Deblending of Seismic Data in the Wavelet Domain via a CNN","venue":"Geophys. Prospect. 2023","url":"https://doi.org/10.1111/1365-2478.13277"}]},{"key":"hpc","en":"GPU \u0026 HPC","zh":"GPU 与高性能计算","score":8,"note_en":"CUDA kernels, multi-GPU job running and memory-efficient gradient computation for large 3-D problems.","note_zh":"CUDA 内核、多 GPU 作业调度，以及大规模三维问题中省内存的梯度计算。","works":[{"title":"sweep-solver — PyTorch, JAX and CUDA backends","venue":"software","url":"https://sweepx.deepwave.group/"},{"title":"Memory Optimization in RNN-based FWI using Boundary Saving Wavefield Reconstruction","venue":"IEEE TGRS 2023","url":"https://doi.org/10.1109/TGRS.2023.3317529"}]},{"key":"software","en":"Open-source software","zh":"开源软件","score":8,"note_en":"Author of SWEEP and the SWEEPX packages, with documentation, tutorials and reproducible paper code.","note_zh":"SWEEP 和 SWEEPX 系列软件包的作者，包括文档、教程和可复现的论文代码。","works":[{"title":"SWEEP documentation (pip install sweepx)","venue":"software","url":"https://sweepx.deepwave.group/"},{"title":"ifwi-pub — implicit FWI reference code","venue":"GitHub","url":"https://github.com/DeepWave-KAUST/ifwi-pub"}]},{"key":"social","en":"Social skills","zh":"社交能力","score":0,"note_en":"Still under development. No release date yet.","note_zh":"还在开发中，暂无发布计划。","works":[]}];
+    var zh = root.getAttribute('data-lang') === 'zh';
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 440, H = 330, CX = 220, CY = 168, R = 100, MAX = 10, n = skills.length;
+    function el(name, attrs, parent) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function pt(i, r) {
+      var a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+      return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+    }
+    function ring(r) {
+      var p = [];
+      for (var i = 0; i < n; i++) p.push(pt(i, r).map(function (v) { return v.toFixed(1); }).join(','));
+      return p.join(' ');
+    }
+    // Break a long side label into two lines at the space nearest its middle.
+    function wrap(label) {
+      if (zh || label.length <= 12 || label.indexOf(' ') < 0) return [label];
+      var best = -1, mid = label.length / 2;
+      for (var i = 0; i < label.length; i++) {
+        if (label[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+      }
+      return [label.slice(0, best), label.slice(best + 1)];
+    }
+    var chart = root.querySelector('.skill-radar-chart');
+    var panel = root.querySelector('.skill-radar-panel');
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img' }, chart);
+    for (var g = 2; g <= MAX; g += 2) {
+      el('polygon', { class: 'sr-grid', points: ring((R * g) / MAX) }, svg);
+      var t = el('text', { class: 'sr-tick', x: CX + 3, y: CY - (R * g) / MAX + 10 }, svg);
+      t.textContent = g;
+    }
+    for (var i = 0; i < n; i++) {
+      var o = pt(i, R);
+      el('line', { class: 'sr-axis', x1: CX, y1: CY, x2: o[0], y2: o[1] }, svg);
+    }
+    var area = el('polygon', { class: 'sr-area', points: ring(0) }, svg);
+    var items = [];
+    skills.forEach(function (s, i) {
+      var item = el('g', { class: 'sr-item', tabindex: 0, role: 'button' }, svg);
+      var label = zh ? s.zh : s.en;
+      item.setAttribute('aria-label', label + ' ' + s.score + '/' + MAX);
+      var p = pt(i, R + 14);
+      var cos = Math.cos(-Math.PI / 2 + (2 * Math.PI * i) / n);
+      var anchor = Math.abs(cos) < 0.01 ? 'middle' : cos > 0 ? 'start' : 'end';
+      var lines = anchor === 'middle' ? [label] : wrap(label);
+      var y0 = p[1] + 4 - (lines.length - 1) * 8 + (anchor === 'middle' ? (p[1] < CY ? -4 : 8) : 0);
+      var text = el('text', { x: p[0], y: y0, 'text-anchor': anchor }, item);
+      lines.forEach(function (ln, k) {
+        var ts = el('tspan', { x: p[0], dy: k === 0 ? 0 : 16 }, text);
+        ts.textContent = ln;
+      });
+      var d = pt(i, 0);
+      var dot = el('circle', { class: 'sr-dot', cx: d[0], cy: d[1], r: 4 }, item);
+      var hit = pt(i, R * 0.75);
+      el('circle', { class: 'sr-hit', cx: hit[0], cy: hit[1], r: 34 }, item);
+      items.push({ node: item, dot: dot });
+      function pick() { select(i); }
+      item.addEventListener('mouseenter', pick);
+      item.addEventListener('focus', pick);
+      item.addEventListener('click', pick);
+      item.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); }
+      });
+    });
+    function draw(f) {
+      var pts = [];
+      skills.forEach(function (s, i) {
+        var q = pt(i, (R * s.score * f) / MAX);
+        pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
+        items[i].dot.setAttribute('cx', q[0]);
+        items[i].dot.setAttribute('cy', q[1]);
+      });
+      area.setAttribute('points', pts.join(' '));
+    }
+    function select(i) {
+      var s = skills[i];
+      items.forEach(function (it, k) {
+        it.node.classList.toggle('is-active', k === i);
+        it.dot.setAttribute('r', k === i ? 5.5 : 4);
+      });
+      panel.textContent = '';
+      var h = document.createElement('h3');
+      h.textContent = zh ? s.zh : s.en;
+      var sc = document.createElement('span');
+      sc.className = 'sr-score';
+      sc.textContent = s.score + ' / ' + MAX;
+      h.appendChild(sc);
+      panel.appendChild(h);
+      var note = document.createElement('p');
+      note.textContent = zh ? s.note_zh : s.note_en;
+      panel.appendChild(note);
+      var ul = document.createElement('ul');
+      (s.works || []).forEach(function (w) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = w.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = w.title;
+        li.appendChild(a);
+        if (w.venue) {
+          var v = document.createElement('span');
+          v.className = 'sr-venue';
+          v.textContent = ' · ' + w.venue;
+          li.appendChild(v);
+        }
+        ul.appendChild(li);
+      });
+      if (ul.children.length) panel.appendChild(ul);
+    }
+    select(0);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var started = false;
+    function animate() {
+      if (started) return;
+      started = true;
+      if (reduce || !window.requestAnimationFrame) return draw(1);
+      var t0 = null, dur = 800;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var x = Math.min(1, (ts - t0) / dur);
+        draw(1 - Math.pow(1 - x, 3));
+        if (x < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      setTimeout(function () { draw(1); }, dur + 400); // safety net if frames are throttled
+    }
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { animate(); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(chart);
+    } else {
+      animate();
+    }
+  })();
+</script> </div> <h2> news </h2> <div class="news"> <div class="table-responsive" style="max-height: 60vw"> <table class="table table-sm table-borderless"> <tr> <th scope="row" style="width: 20%">Oct 28, 2026</th> <td> Our paper <a href="https://doi.org/10.1016/j.aiig.2026.100287" rel="external nofollow noopener" target="_blank">Seismic data interpolation using implicit neural representations with Fourier-hash features</a>, led by Linrong Wang, is published open access in <em>Artificial Intelligence in Geosciences</em>: Fourier features carry the smooth, continuous structure early in training and multi-resolution hash features take over the local detail later, all learned self-supervised from the recorded traces. </td> </tr> <tr> <th scope="row" style="width: 20%">Oct 27, 2026</th> <td> Our paper <a href="https://doi.org/10.1029/2026JH001488" rel="external nofollow noopener" target="_blank">G²IFWI: Gradient-coupled diffusion priors for regularizing implicit full waveform inversion</a>, led by Linrong Wang, is published in <em>JGR: Machine Learning and Computation</em>: the score gradient of a diffusion-model prior is optimized jointly with the physics-based gradient of implicit FWI, and well logs can be added through guidance when they are available. </td> </tr> <tr> <th scope="row" style="width: 20%">Oct 01, 2026</th> <td> Preprint <a href="https://arxiv.org/abs/2610.01081" rel="external nofollow noopener" target="_blank">Coarse-to-fine multi-resolution hash encoding for implicit full waveform inversion</a> is on arXiv: hash-encoding levels are switched on from coarse to fine, so the long-wavelength background is resolved before high-wavenumber detail. </td> </tr> <tr> <th scope="row" style="width: 20%">Aug 19, 2026</th> <td> Gave three oral talks at IMAGE 2026 in Houston, all built on hash-encoded neural representations: seismic data interpolation, DAS data compression, and implicit FWI with diffusion-model regularization. </td> </tr> <tr> <th scope="row" style="width: 20%">Jul 11, 2026</th> <td> Our paper <a href="https://doi.org/10.1093/gji/ggag277" rel="external nofollow noopener" target="_blank">Implicit full waveform inversion imaging</a> is published in <em>Geophysical Journal International</em>. </td> </tr> </table> </div> </div> <h2> <a href="/publications/" style="color: inherit">selected publications</a> </h2> <div class="publications"> <ol class="bibliography"> <li> <div class="row" data-year="2026" data-cat="Journal Articles" data-venue="Geophysical Journal International" data-abbr="GJI"> <div id="wang2026ifwiimaging" class="col-sm-10"> <div class="title"><a href="https://doi.org/10.1093/gji/ggag277" target="_blank" rel="noopener noreferrer">Implicit Full Waveform Inversion Imaging</a></div> <div class="author"> <em>Shaowen Wang</em> and Tariq Alkhalifah </div> <div class="periodical"> <em>Geophysical Journal International</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1093/gji/ggag277" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">wang2026ifwiimaging</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{{Implicit Full Waveform Inversion Imaging}}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Wang, Shaowen and Alkhalifah, Tariq}</span><span class="p">,</span>
   <span class="na">journal</span> <span class="p">=</span> <span class="s">{Geophysical Journal International}</span><span class="p">,</span>
